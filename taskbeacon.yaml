@@ -1,0 +1,16 @@
+id: T000097
+slug: sperling-partial-report-task
+title: Sperling Partial Report Task
+acquisition: behavior
+variant: baseline
+cognitive_domain: [iconic-memory, sensory-memory, visual-memory]
+maturity: draft
+version:
+  release_tag: v0.1.0
+contracts:
+  taps: v0.2.0
+runtime:
+  profile: psyflow
+evidence:
+  - https://doi.org/10.1037/h0093759
+maintainer: [TaskBeacon]

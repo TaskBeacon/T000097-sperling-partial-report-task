@@ -1,0 +1,25 @@
+{
+  "id": "SPERLING1960",
+  "title": "The information available in brief visual presentations",
+  "authors": [],
+  "year": 1960,
+  "journal": "Psychological Monographs: General and Applied",
+  "doi_or_url": "https://doi.org/10.1037/h0093759",
+  "citation_count": 4026,
+  "is_high_impact": false,
+  "open_access": true,
+  "used_for": [
+    "primary_protocol_source",
+    "task_workflow",
+    "stimulus_specification",
+    "timing_parameters"
+  ],
+  "parameter_bindings": {},
+  "notes": "Primary protocol source supplied by the user; author-hosted scan archived under references/provided.",
+  "source_kind": "url+pdf",
+  "source_locator": "https://doi.org/10.1037/h0093759",
+  "attachments": {
+    "paper_pdf": "references/provided/Sperling_PsychMonogr_1960.pdf",
+    "methods_path": null
+  }
+}
