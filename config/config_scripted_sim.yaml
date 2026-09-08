@@ -36,7 +36,7 @@ stimuli:
   good_bye: {type: text, font: SimHei, text: "模拟完成 {whole_span:.2f} {immediate_available:.2f} {partial_advantage:.2f}。按空格键退出。", color: white, height: 0.66, pos: [0, 0]}
 triggers:
   map: {experiment_start: 1, instruction: 5, block_start: 10, fixation: 20, matrix_whole: 30, matrix_partial: 31, delay_150: 41, delay_300: 42, delay_500: 43, delay_1000: 44, whole_report: 50, cue_top: 51, cue_middle: 52, cue_bottom: 53, letter_response: 60, report_timeout: 61, iti: 70, block_end: 90, experiment_end: 99}
-  driver: {type: serial_url, url: "loop://", baudrate: 115200, timeout: 1}
+  driver: {type: mock, print_codes: true}
   policy: {strict: false}
   timing: {post_delay_s: 0.001}
 sim:
