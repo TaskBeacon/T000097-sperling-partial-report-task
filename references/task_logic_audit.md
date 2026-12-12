@@ -81,7 +81,9 @@
 - Whole-report score: number correct out of 12 and proportion correct.
 - Partial-report score: number correct out of 4, proportion correct, and `estimated_letters_available = proportion_correct × 12`.
 - Reward/penalty updates: none; trial-by-trial correctness feedback is omitted to avoid altering memory strategy.
-- Running metrics: overall whole-report span, mean estimated letters available by cue delay, and immediate partial-report advantage are shown only at breaks/end.
+- Breaks show whole-report span and immediate availability. The final summary also shows their difference. Delay-specific estimates are available for analysis from the trial rows.
+- The three diagnostic profiles run 18 trials each. Their responders provide only a single key per response window. These results check the pipeline and do not measure human capacity.
+- The row stores the raw accepted letters, the scored prefix, extra and missing counts, and the omission flag. An empty report has zero correct positions.
 
 ## 5. Stimulus Layout Plan
 

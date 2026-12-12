@@ -54,9 +54,8 @@ shown.
 
 ### Controller Logic
 
-There is no adaptive controller. PsyFlow's weighted condition scheduler gives
-equal expected representation to whole report and each partial-report delay;
-row cues are balanced within delay.
+PsyFlow shuffles six whole-report trials and two trials per row and delay in
+each block. There is no adaptive controller.
 
 ### Other Logic
 
@@ -107,8 +106,9 @@ position and reduced to one logical row per trial.
 
 Triggers distinguish experiment/block boundaries, fixation, whole versus
 partial matrix onset, each nonzero delay, each row cue, letter responses,
-timeouts, and ITI. Human mode uses the configured serial driver; QA/simulation
-use the mock runtime.
+timeouts, and ITI. The supplied configurations use the mock trigger driver.
+Validate the driver and synchronize triggers on the acquisition system before
+collecting physiological data.
 
 ### f. Adaptive Controller
 
@@ -140,3 +140,22 @@ python main.py qa --config config/config_qa.yaml
 python main.py sim --config config/config_scripted_sim.yaml
 python main.py sim --config config/config_sampler_sim.yaml
 ```
+
+### Reproducibility and checks
+
+The human entry point rejects diagnostic configurations. Each diagnostic run
+covers one balanced block of 18 trials, including three whole reports and all
+15 row-by-delay combinations. Diagnostic responders can inject one key per
+window, so their scores do not estimate participant capacity.
+
+Each record carries `subject_id`, `run_mode`, `overall_seed`, `schedule_seed`,
+`matrix_seed`, and `cue_frequency_hz`. Human sessions use the subject-specific
+seed from PsyFlow. The browser follows the same algorithm. The raw response
+string contains all captured A–Z keys. The first 12 or 4 letters form the
+scored response. Extra letters and missing positions are counted separately.
+An omission means no letters were received. Missing trailing positions score
+zero. A skipped internal position cannot be inferred from a compact sequence.
+
+Calibrate acoustic onset relative to matrix offset and verify tone
+discrimination on the actual equipment. The native keyboard listener retains
+one key per refresh, so near-simultaneous letters may be lost.

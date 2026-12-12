@@ -17,6 +17,7 @@ def run_trial(
     trigger_runtime,
     block_id: str,
     block_idx: int,
+    run_mode: str,
 ):
     trial_id = next_trial_id()
     condition_label = str(condition)
@@ -26,11 +27,17 @@ def run_trial(
         "report_type": spec["report_type"],
         "cue_delay_ms": spec["cue_delay_ms"],
         "cue_row": spec["cue_row"],
+        "overall_seed": int(settings.overall_seed),
+        "schedule_seed": settings.block_seed[block_idx],
+        "cue_frequency_hz": settings.tone_frequencies_hz.get(spec["cue_row"]),
         "matrix_seed": matrix["seed"],
         "matrix_string": matrix["flat_string"],
         "block_idx": block_idx,
     }
-    trial_data: dict[str, Any] = {"trial_id": trial_id, "condition": condition_label, **factors}
+    trial_data: dict[str, Any] = {
+        "trial_id": trial_id, "condition": condition_label, "block_id": block_id,
+        "subject_id": settings.subject_id, "run_mode": run_mode, **factors,
+    }
 
     def make_unit(label: str) -> StimUnit:
         return StimUnit(label, win, kb, runtime=trigger_runtime)

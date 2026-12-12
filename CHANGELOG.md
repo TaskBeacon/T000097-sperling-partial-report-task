@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## Unreleased
+
+- Cover all 15 partial-report cells and three whole reports in every diagnostic profile.
+- Reject diagnostic profiles in human sessions and resolve tone paths relative to the task root.
+- Record participant, mode, seeds, cue pitch and incomplete or excess response counts.
+
 ## [0.1.0] - 2026-08-24
 
 ### Added

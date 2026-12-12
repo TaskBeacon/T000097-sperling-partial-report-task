@@ -65,12 +65,17 @@ def normalize_responses(responses: Iterable[Any]) -> list[str]:
 
 def score_report(responses: Iterable[Any], matrix: dict[str, Any], cue_row: str | None) -> dict[str, Any]:
     target = list(matrix["flat"] if cue_row is None else matrix["rows"][cue_row])
-    response = normalize_responses(responses)[: len(target)]
+    raw = normalize_responses(responses)
+    response = raw[: len(target)]
     correct = sum(observed == expected for observed, expected in zip(response, target))
     proportion = correct / len(target)
     return {
         "target_string": "".join(target),
         "response_string": "".join(response),
+        "raw_response_string": "".join(raw),
+        "extra_response_count": len(raw) - len(response),
+        "missing_count": len(target) - len(response),
+        "omission": not response,
         "response_count": len(response),
         "target_count": len(target),
         "position_correct": correct,

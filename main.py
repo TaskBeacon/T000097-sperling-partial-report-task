@@ -35,6 +35,11 @@ DEFAULT_CONFIG_BY_MODE = {
 def run(options) -> None:
     task_root = Path(__file__).resolve().parent
     config = load_config(str(options.config_path))
+    if options.mode == "human" and ("qa" in config["raw"] or "sim" in config["raw"]):
+        raise ValueError("Human runs cannot use diagnostic configs")
+    for row in ("top", "middle", "bottom"):
+        tone = config["stim_config"][f"tone_{row}"]
+        tone["file"] = str(task_root / tone["file"])
     output_dir, scope, context = None, nullcontext(), None
     if options.mode in ("qa", "sim"):
         context = context_from_config(task_dir=task_root, config=config, mode=options.mode)
@@ -87,6 +92,7 @@ def run(options) -> None:
                         trigger_runtime=trigger_runtime,
                         block_id=block_id,
                         block_idx=block_index,
+                        run_mode=options.mode,
                     )
                 )
             )
@@ -132,4 +138,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-

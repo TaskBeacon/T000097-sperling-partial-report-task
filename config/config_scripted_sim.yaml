@@ -8,10 +8,10 @@ task:
   voice_name: zh-CN-YunyangNeural
   voice_enabled: false
   total_blocks: 1
-  total_trials: 1
-  trial_per_block: 1
-  conditions: [whole_report]
-  condition_weights: {whole_report: 1}
+  total_trials: 18
+  trial_per_block: 18
+  conditions: [whole_report, partial_0_top, partial_0_middle, partial_0_bottom, partial_150_top, partial_150_middle, partial_150_bottom, partial_300_top, partial_300_middle, partial_300_bottom, partial_500_top, partial_500_middle, partial_500_bottom, partial_1000_top, partial_1000_middle, partial_1000_bottom]
+  condition_weights: {whole_report: 3, partial_0_top: 1, partial_0_middle: 1, partial_0_bottom: 1, partial_150_top: 1, partial_150_middle: 1, partial_150_bottom: 1, partial_300_top: 1, partial_300_middle: 1, partial_300_bottom: 1, partial_500_top: 1, partial_500_middle: 1, partial_500_bottom: 1, partial_1000_top: 1, partial_1000_middle: 1, partial_1000_bottom: 1}
   key_list: [a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p, q, r, s, t, u, v, w, x, y, z]
   seed_mode: same_across_sub
   overall_seed: 97097
@@ -53,4 +53,4 @@ sim:
   min_frames: 1
   responder:
     type: scripted
-    kwargs: {key: space, rt_s: 0.02}
+    kwargs: {key: a, rt_s: 0.02}
